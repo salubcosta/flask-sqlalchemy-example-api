@@ -12,6 +12,7 @@ from schemas.projeto_schema import (
 
 from logger import logger
 
+
 """
 Responsável pelas regras de negócio
 """
@@ -21,6 +22,9 @@ def criar_novo_projeto(nome_projeto: str, descricao: str):
 
     projeto = criar_projeto(nome_projeto=nome_projeto, descricao=descricao)
 
+    if not projeto:
+        return {"message": "Projeto já existe"},409
+    
     return apresenta_projeto(projeto=projeto)
 
 def obter_projetos():
